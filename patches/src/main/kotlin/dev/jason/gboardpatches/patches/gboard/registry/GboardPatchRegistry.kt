@@ -64,6 +64,8 @@ import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboa
 import dev.jason.gboardpatches.patches.gboard.features.latinglobe.gboardLatinGlobeKeyIgnoreIntervalBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.latinglobe.gboardLatinGlobeKeyIgnoreIntervalFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardLongPressQuickActionsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.numberhints.gboardHideNumberHintsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.numberhints.gboardHideNumberHintsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.manualincognito.gboardManualIncognitoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.manualincognito.gboardManualIncognitoLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.manualincognito.gboardManualIncognitoPolicyPatch
@@ -906,6 +908,21 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 }
 
 @Suppress("unused")
+val gboardHideNumberHintsPatch = gboardPublicResourcePatch(
+    featureId = "hide_number_hints",
+    name = "Hide Number Hints",
+    description = "Hide small 1-0 labels above English QWERTY letters while keeping long-press numbers.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardHideNumberHintsFeatureMarkerPatch,
+        gboardHideNumberHintsSoftKeyPatch,
+    )
+}
+
+@Suppress("unused")
 val gboardSignatureBypassPatch = gboardPublicResourcePatch(
     featureId = "add_gboard_signature_bypass",
     name = "Add Gboard Signature Bypass",
@@ -962,6 +979,7 @@ object GboardPublishedPatchCatalog {
         gboardLatinGlobeKeyIgnoreIntervalPatch,
         gboardZhuyinBottomRowWeightPatch,
         gboardPackageRenamePatch,
+        gboardHideNumberHintsPatch,
         gboardSignatureBypassPatch,
     ).filterTo(linkedSetOf()) { patch -> patch.name != null }
 

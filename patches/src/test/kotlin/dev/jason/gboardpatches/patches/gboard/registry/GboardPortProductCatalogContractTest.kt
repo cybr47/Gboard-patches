@@ -408,9 +408,9 @@ class GboardPortProductCatalogContractTest {
         val byFeatureId = features().associateBy { feature -> feature["feature_id"].asString }
         val registrations = GboardPublishedPatchCatalog.morpheRegistrations
 
-        assertEquals(8, SOFT_KEY_FEATURE_CONTRACTS.size)
+        assertEquals(9, SOFT_KEY_FEATURE_CONTRACTS.size)
         assertEquals(
-            10,
+            11,
             features().sumOf { feature ->
                 feature.getAsJsonArray("contributions").count { contribution ->
                     contribution.asJsonObject["anchor_family_id"].asString == "soft_key_bind"
@@ -683,6 +683,7 @@ class GboardPortProductCatalogContractTest {
             "g_logo_on_spacebar" to "version-sensitive",
             "grammar_checker" to "version-sensitive",
             "hide_long_press_accents" to "version-sensitive",
+            "hide_number_hints" to "version-sensitive",
             "incognito_mode_toggle" to "version-sensitive",
             "inline_suggestions" to "version-sensitive",
             "key_shape_selection" to "version-sensitive",
@@ -865,6 +866,13 @@ class GboardPortProductCatalogContractTest {
                 "gboardHideLongPressAccentsSoftKeyPatch",
                 FEATURE_ROOT +
                     "hidelongpressaccents/GboardHideLongPressAccentsSoftKeyPatch.kt",
+            ),
+            SoftKeyFeatureContract(
+                "hide_number_hints",
+                GboardSoftKeyFamilyFeature.HIDE_NUMBER_HINTS,
+                dev.jason.gboardpatches.patches.gboard.features.numberhints.gboardHideNumberHintsSoftKeyPatch,
+                "gboardHideNumberHintsSoftKeyPatch",
+                FEATURE_ROOT + "numberhints/GboardHideNumberHintsSoftKeyPatch.kt",
             ),
             SoftKeyFeatureContract(
                 "long_press_editing_shortcuts",

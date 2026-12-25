@@ -84,6 +84,13 @@ internal enum class GboardSoftKeyFamilyFeature(
             RuntimeCallId.ADD_SYMBOLS_SOFT_KEY_RUNTIME_PATCH_SOFT_KEY_METADATA,
         ),
     ),
+    HIDE_NUMBER_HINTS(
+        beforeOrder = null,
+        afterOrder = 200,
+        afterRuntimeCalls = listOf(
+            RuntimeCallId.NUMBER_HINTS_RUNTIME_AFTER_SOFT_KEY_BOUND,
+        ),
+    ),
     ZHUYIN_BOTTOM_ROW(
         beforeOrder = null,
         afterOrder = 300,
@@ -351,6 +358,8 @@ internal fun GboardSoftKeyFamilyFeature.beforeDelegate(): String = when (this) {
     """.trimIndent().replace("->\n            ", "->")
     GboardSoftKeyFamilyFeature.ZHUYIN_BOTTOM_ROW ->
         emitSoftKeyRuntimeCall(beforeRuntimeCalls.single(), "p0")
+    GboardSoftKeyFamilyFeature.HIDE_NUMBER_HINTS ->
+        error("$this has no before-stock contribution")
 }
 
 internal fun GboardSoftKeyFamilyFeature.afterDelegate(): String = when (this) {
@@ -358,6 +367,7 @@ internal fun GboardSoftKeyFamilyFeature.afterDelegate(): String = when (this) {
         emitSoftKeyRuntimeCall(afterRuntimeCalls.single(), "p0, p1")
     GboardSoftKeyFamilyFeature.ZHUYIN_BOTTOM_ROW,
     GboardSoftKeyFamilyFeature.ZHUYIN_TOGGLE,
+    GboardSoftKeyFamilyFeature.HIDE_NUMBER_HINTS,
     -> emitSoftKeyRuntimeCall(afterRuntimeCalls.single(), "p0")
     else -> error("$this has no after-stock contribution")
 }

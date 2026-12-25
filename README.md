@@ -26,6 +26,12 @@ Gboard Patches is a public Morphe source for a curated set of Gboard enhancement
 Features designed and built by this project rather than simply unlocking an existing Gboard flag.
 
 <details>
+  <summary><code>Hide Number Hints</code> (this fork only)</summary>
+
+  Hide the small 1–0 labels on English QWERTY keys while keeping long-press numbers. Turn it on under Patches → Keys, Layout &amp; Symbols, then restart Gboard. Not part of Jason Wu's upstream release; add <code>https://github.com/cybr47/Gboard-patches</code> as the Morphe source to get it.
+</details>
+
+<details>
   <summary><code>Dictionaries &amp; Predictions</code></summary>
 
   Choose resource versions for dictionaries, predictions, and input correction.
